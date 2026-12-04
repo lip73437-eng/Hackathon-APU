@@ -1,0 +1,71 @@
+[
+  {
+    "id": "malaysia-sme-order",
+    "matchKeywords": ["nasi", "tng", "rm", "order", "jb", "whatsapp", "sme"],
+    "result": {
+      "title": "Malaysian SME Order Structuring & Risk Check",
+      "summary": "Parsed mixed English/Malay chat order into structured line items with deterministic currency and fulfilment checks.",
+      "keyPoints": [
+        "Detected 2 product line items with RM 15.50 total indicated via TNG eWallet.",
+        "Destination identified as Johor Bahru (JB), requiring courier postcode verification.",
+        "Customer payment method requires screenshot/reference reconciliation before dispatch."
+      ],
+      "confidence": 0.91,
+      "evidenceRefs": [
+        "Input mentions 'bayar TNG RM15.50'",
+        "Input specifies shipping destination 'pos ke JB'"
+      ],
+      "nextActions": [
+        "Confirm courier fee for Johor Bahru parcel",
+        "Verify TNG transaction reference ID",
+        "Send bilingual order confirmation reply"
+      ]
+    }
+  },
+  {
+    "id": "apu-campus-navigation",
+    "matchKeywords": ["apu", "block", "shuttle", "auditorium", "wheelchair", "campus"],
+    "result": {
+      "title": "APU Campus Accessibility & Transit Guidance",
+      "summary": "Generated step-by-step barrier-free navigation plan inside APU Bukit Jalil campus with transit timing reminders.",
+      "keyPoints": [
+        "Origin identified as Block C Level 9 (Auditorium 3).",
+        "Step-free elevator access prioritized over staircase shortcuts.",
+        "Shuttle bus boarding bay check recommended 10 minutes before departure."
+      ],
+      "confidence": 0.89,
+      "evidenceRefs": [
+        "Location reference: 'Block C Level 9'",
+        "Mobility constraint: 'step-free / shuttle'"
+      ],
+      "nextActions": [
+        "Take Block C lift down to Ground Floor concourse",
+        "Follow covered walkway toward main shuttle pick-up bay",
+        "Check live queue status at the boarding gate"
+      ]
+    }
+  },
+  {
+    "id": "general-prototype-default",
+    "matchKeywords": [],
+    "result": {
+      "title": "Structured AI Prototype Analysis (Demo Snapshot)",
+      "summary": "Baseline structured analysis output returned from local demo snapshots to guarantee uninterrupted walkthroughs and 3-minute pitches.",
+      "keyPoints": [
+        "Input successfully validated against Zod request schema.",
+        "Structured JSON fields populated for immediate UI rendering.",
+        "Deterministic post-processing checks appended without external network dependency."
+      ],
+      "confidence": 0.85,
+      "evidenceRefs": [
+        "Local snapshot fallback: data/demo_snapshots.json",
+        "Deterministic Zod schema validation passed"
+      ],
+      "nextActions": [
+        "Replace sample prompt in src/lib/gemini.ts with track-specific instructions",
+        "Add domain-specific deterministic calculations in src/lib/rules.ts",
+        "Record backup demo video before Sunday 12:00 MYT submission"
+      ]
+    }
+  }
+]
