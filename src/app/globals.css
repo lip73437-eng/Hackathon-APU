@@ -132,6 +132,61 @@ body {
   animation: stHeroCardRise 0.6s ease-in-out 0.3s both;
 }
 
+@keyframes stPageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.st-page-enter {
+  animation: stPageEnter 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes stGlowDrift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(12px, -10px, 0) scale(1.05);
+  }
+}
+
+.st-glow-drift {
+  animation: stGlowDrift 8s ease-in-out infinite;
+}
+
+@keyframes stOrbitRotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.st-orbit-rotate {
+  animation: stOrbitRotate 24s linear infinite;
+}
+
+@keyframes stMarkerPulse {
+  0%,
+  100% {
+    box-shadow: 0 0 24px rgba(90, 200, 255, 0.28);
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 0 0 48px rgba(90, 200, 255, 0.55);
+    transform: scale(1.05);
+  }
+}
+
+.st-marker-pulse {
+  animation: stMarkerPulse 3s ease-in-out infinite;
+}
+
 /* Startale Bento Card Shadows & Image Zoom */
 .st-bento-card {
   border-radius: 8px;
@@ -316,6 +371,10 @@ body {
     scroll-behavior: auto;
   }
   .st-marquee-track,
+  .st-page-enter,
+  .st-glow-drift,
+  .st-orbit-rotate,
+  .st-marker-pulse,
   .st-hero-rise-1,
   .st-hero-rise-2,
   .st-mosaic-tile,
@@ -324,5 +383,9 @@ body {
   }
   * {
     transition-duration: 0.01ms !important;
+  }
+
+  .st-tilt-card {
+    transform: none !important;
   }
 }

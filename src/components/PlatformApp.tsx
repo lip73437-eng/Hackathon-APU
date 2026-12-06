@@ -19,6 +19,7 @@ import {
   type RideRoom,
 } from "@/lib/platform";
 import type { AnalysisResult } from "@/lib/rules";
+import { GhostTitle, TiltCard } from "./StartaleEffects";
 
 type AnalyzeResponse = {
   ok: boolean;
@@ -226,12 +227,12 @@ function PageTitle({
 }) {
   return (
     <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
-      <div>
+      <GhostTitle className="min-w-0">
         <p className="mb-2 text-[10px] font-bold tracking-[0.2em] text-gray-400">{eyebrow}</p>
         <h1 className="text-3xl font-semibold tracking-[-0.04em] text-[#111318] sm:text-[38px]">{title}</h1>
         <p className="mt-2 max-w-2xl text-sm leading-6 text-gray-500">{description}</p>
-      </div>
-      {action}
+      </GhostTitle>
+      {action && <GhostTitle delayMs={120} className="shrink-0">{action}</GhostTitle>}
     </div>
   );
 }
@@ -578,7 +579,9 @@ export default function PlatformApp() {
                 <button className="ml-3 font-semibold underline" onClick={() => setErrorText("")}>Dismiss</button>
               </div>
             )}
-            {renderScreen()}
+            <div key={`${role}:${section}`} className="st-page-enter">
+              {renderScreen()}
+            </div>
           </main>
           <footer className="mx-auto flex w-full max-w-[1480px] flex-wrap items-center justify-between gap-3 px-4 pb-6 text-[10px] text-gray-400 sm:px-7 lg:px-10">
             <span>ATOX × TAMAPUSC · Malaysia AI Hackathon 2026</span>
@@ -687,19 +690,21 @@ function OverviewPage({
   return (
     <div className="space-y-8">
       <div className="grid gap-6 xl:grid-cols-[1.55fr_0.85fr]">
-        <section className="relative overflow-hidden rounded-[28px] bg-[#101114] p-7 text-white sm:p-9">
-          <div className="absolute -right-20 -top-32 h-80 w-80 rounded-full bg-blue-500/30 blur-3xl" />
-          <div className="absolute bottom-[-140px] right-[22%] h-72 w-72 rounded-full bg-cyan-300/15 blur-3xl" />
+        <section className="st-hero-rise-1 relative overflow-hidden rounded-[28px] bg-[#101114] p-7 text-white sm:p-9">
+          <div className="st-glow-drift absolute -right-20 -top-32 h-80 w-80 rounded-full bg-blue-500/30 blur-3xl" />
+          <div className="st-glow-drift absolute bottom-[-140px] right-[22%] h-72 w-72 rounded-full bg-cyan-300/15 blur-3xl [animation-delay:-1.2s]" />
           <div className="relative z-10 max-w-2xl">
             <div className="mb-5 flex flex-wrap items-center gap-2">
               <Badge tone="blue">SMART MOBILITY & CAMPUS LIFE</Badge>
               <span className="text-[11px] text-white/55">APU · Bukit Jalil · demo data</span>
             </div>
-            <h1 className="max-w-xl text-[36px] font-semibold leading-[1.08] tracking-[-0.05em] sm:text-[48px]">Campus life, <span className="text-[#8ee7ff]">without the friction.</span></h1>
+            <GhostTitle delayMs={100}>
+              <h1 className="max-w-xl text-[36px] font-semibold leading-[1.08] tracking-[-0.05em] sm:text-[48px]">Campus life, <span className="text-[#8ee7ff]">without the friction.</span></h1>
+            </GhostTitle>
             <p className="mt-5 max-w-xl text-sm leading-7 text-white/70">Find an accessible way across campus, coordinate a shared ride, meet your community, and keep the details in one place.</p>
             <div className="mt-7 flex flex-wrap gap-3">
-              <Button onClick={() => onNavigate("rides")} variant="secondary" className="border-white !bg-white !text-gray-950 hover:!bg-gray-100">Plan a campus trip <span aria-hidden>↗</span></Button>
-              <Button onClick={onAssistant} variant="secondary" className="border-white/25 !bg-white/10 !text-white hover:!bg-white/15">Ask mobility AI</Button>
+              <Button onClick={() => onNavigate("rides")} variant="secondary" className="st-cta-pill border-white !bg-white !text-gray-950 hover:!bg-gray-100">Plan a campus trip <span aria-hidden>↗</span></Button>
+              <Button onClick={onAssistant} variant="secondary" className="st-cta-pill border-white/25 !bg-white/10 !text-white hover:!bg-white/15">Ask mobility AI</Button>
             </div>
             <div className="mt-9 flex flex-wrap gap-x-7 gap-y-3 border-t border-white/15 pt-5 text-[11px] text-white/65">
               <span><strong className="text-white">Step-free</strong> route guidance</span>
@@ -708,40 +713,48 @@ function OverviewPage({
             </div>
           </div>
           <div className="pointer-events-none absolute bottom-7 right-7 hidden h-48 w-48 items-center justify-center rounded-full border border-white/15 lg:flex">
-            <div className="absolute h-32 w-32 rounded-full border border-dashed border-white/25" />
+            <div className="st-orbit-rotate absolute h-32 w-32 rounded-full border border-dashed border-white/25" />
             <div className="absolute h-20 w-20 rounded-full border border-white/20" />
-            <div className="relative flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-xl text-gray-950 shadow-[0_0_48px_rgba(90,200,255,.5)]">↗</div>
+            <div className="st-marker-pulse relative flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-xl text-gray-950 shadow-[0_0_48px_rgba(90,200,255,.5)]">↗</div>
             <span className="absolute right-0 top-9 rounded-full bg-white px-3 py-1 text-[10px] font-semibold text-gray-900">APU · Block C</span>
             <span className="absolute bottom-7 left-[-10px] rounded-full border border-white/20 bg-white/10 px-3 py-1 text-[10px] text-white">Shuttle bay</span>
           </div>
         </section>
 
-        <Panel className="p-6 sm:p-7">
-          <div className="flex items-start justify-between gap-3">
-            <div>
-              <p className="text-[10px] font-bold tracking-[0.18em] text-gray-400">CAMPUS ACCESS</p>
-              <h2 className="mt-2 text-xl font-semibold tracking-tight">Step-free route</h2>
-            </div>
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-xl text-blue-700">♿</span>
-          </div>
-          <div className="mt-5 rounded-xl bg-[#f5f7fb] p-4">
-            <div className="flex items-center justify-between text-xs font-medium text-gray-700">
-              <span>Block C · Level 9</span><span className="text-gray-400">→</span><span>Shuttle bay</span>
-            </div>
-            <div className="my-4 flex items-center gap-2">
-              <span className="h-3 w-3 rounded-full bg-blue-600" />
-              <span className="h-[2px] flex-1 bg-blue-200" />
-              <span className="rounded bg-white px-2 py-1 text-[10px] font-semibold text-gray-600">Lift core B</span>
-              <span className="h-[2px] flex-1 bg-blue-200" />
-              <span className="h-3 w-3 rounded-full bg-emerald-500" />
-            </div>
-            <p className="text-[11px] leading-5 text-gray-500">Lift → covered concourse → marked boarding area. Route details are a campus demo, not live navigation.</p>
-          </div>
-          <div className="mt-5 flex items-center justify-between border-t border-gray-100 pt-4">
-            <span className="text-xs text-gray-500">Shuttle queue: <strong className="text-amber-700">sample only</strong></span>
-            <button onClick={() => onNavigate("rides")} className="text-xs font-semibold text-blue-700 hover:underline">View mobility desk →</button>
-          </div>
-        </Panel>
+        <div className="st-hero-rise-2 h-full">
+          <TiltCard className="st-tilt-card h-full overflow-hidden rounded-2xl">
+            <Panel className="flex h-full flex-col p-6 sm:p-7">
+              <div>
+                <div className="flex items-start justify-between gap-3">
+                  <div>
+                    <p className="text-[10px] font-bold tracking-[0.18em] text-gray-400">CAMPUS ACCESS</p>
+                    <h2 className="mt-2 text-xl font-semibold tracking-tight">Step-free route</h2>
+                  </div>
+                  <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-xl text-blue-700">♿</span>
+                </div>
+                <div className="mt-5 rounded-xl bg-[#f5f7fb] p-4">
+                  <div className="flex items-center justify-between text-xs font-medium text-gray-700">
+                    <span>Block C · Level 9</span><span className="text-gray-400">→</span><span>Shuttle bay</span>
+                  </div>
+                  <div className="my-4 flex items-center gap-2">
+                    <span className="h-3 w-3 rounded-full bg-blue-600" />
+                    <span className="h-[2px] flex-1 bg-blue-200" />
+                    <span className="rounded bg-white px-2 py-1 text-[10px] font-semibold text-gray-600">Lift core B</span>
+                    <span className="h-[2px] flex-1 bg-blue-200" />
+                    <span className="h-3 w-3 rounded-full bg-emerald-500" />
+                  </div>
+                  <p className="text-[11px] leading-5 text-gray-500">Lift → covered concourse → marked boarding area. Route details are a campus demo, not live navigation.</p>
+                </div>
+              </div>
+              <div className="mt-auto pt-5">
+                <div className="flex items-center justify-between border-t border-gray-100 pt-4">
+                  <span className="text-xs text-gray-500">Shuttle queue: <strong className="text-amber-700">sample only</strong></span>
+                  <button onClick={() => onNavigate("rides")} className="text-xs font-semibold text-blue-700 hover:underline">View mobility desk →</button>
+                </div>
+              </div>
+            </Panel>
+          </TiltCard>
+        </div>
       </div>
 
       <section>
