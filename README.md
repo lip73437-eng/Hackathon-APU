@@ -4,6 +4,27 @@
 
 A desktop-first campus mobility and community prototype for the **ATOX × TAMAPUSC Malaysia AI Hackathon**, focused on **Smart Mobility & Campus Life**. It brings campus ride matching, meal sharing, a student community feed, messaging, and role-based merchant, traveler, and reviewer workspaces into one interface.
 
+## Explore the product
+
+**[Open live demo](https://atox-hackathon-app.vercel.app/)** · [Product case study / 产品案例](./docs/PRODUCT_CASE_STUDY.md) · [Core domain logic](./src/lib/domain.ts)
+
+**Stack:** Next.js · React · TypeScript · Tailwind CSS · Gemini SDK · Zod · Appwrite
+
+### A three-minute walkthrough
+
+1. Open **Campus rides** as a student and explore route, time, capacity and luggage matching.
+2. Inspect the join-request and group-agreement flow: joining a group is distinct from booking transport.
+3. Switch demo roles to explore merchant and reviewer workflows. Review how the prototype labels demo data and unavailable integrations.
+
+### Product and technical highlights
+
+- **A focused coordination problem:** help students find ride companions and agree on journey details before handing off to Grab.
+- **Explicit workflow states:** join requests, agreement reconfirmation, merchant confirmations and review appeals are modeled in domain logic.
+- **AI with visible boundaries:** validated requests, structured responses, and labeled rule-based fallbacks when live AI is unavailable.
+- **Inspectable evidence:** [domain tests](./tests/domain.test.ts) cover matching constraints, capacity, duplicate requests, agreement changes and review permissions.
+
+This is a hackathon prototype. No production adoption, conversion uplift or live operational impact is claimed.
+
 ## Run locally
 
 ```powershell
