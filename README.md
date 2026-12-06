@@ -1,5 +1,7 @@
 # AtoX Campus
 
+**English** | [简体中文](./README.zh-CN.md)
+
 A desktop-first campus mobility and community prototype for the **ATOX × TAMAPUSC Malaysia AI Hackathon**, focused on **Smart Mobility & Campus Life**. It brings campus ride matching, meal sharing, a student community feed, messaging, and role-based merchant, traveler, and reviewer workspaces into one interface.
 
 ## Run locally
