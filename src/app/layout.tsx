@@ -17,9 +17,9 @@ const robotoMono = Roboto_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "ATOX | Grounded AI Infrastructure for Malaysia",
+  title: "ATOX Campus | Life, in Motion",
   description:
-    "Desktop institutional AI infrastructure combining Gemini 2.5 inference, deterministic Zod guardrails, and Appwrite campus authentication.",
+    "A desktop-first campus and travel community prototype for accessible mobility, shared meals, campus life, and local discovery in Malaysia.",
 };
 
 export const viewport: Viewport = {

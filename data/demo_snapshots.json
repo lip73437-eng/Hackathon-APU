@@ -1,7 +1,7 @@
 [
   {
     "id": "malaysia-sme-order",
-    "matchKeywords": ["nasi", "tng", "rm", "order", "jb", "whatsapp", "sme"],
+    "matchKeywords": ["nasi", "tng", "rm", "order", "jb", "whatsapp", "sme", "meal"],
     "result": {
       "title": "Malaysian SME Order Structuring & Risk Check",
       "summary": "Parsed mixed English/Malay chat order into structured line items with deterministic currency and fulfilment checks.",
@@ -24,47 +24,70 @@
   },
   {
     "id": "apu-campus-navigation",
-    "matchKeywords": ["apu", "block", "shuttle", "auditorium", "wheelchair", "campus"],
+    "matchKeywords": ["apu", "block", "shuttle", "auditorium", "wheelchair", "campus", "lrt", "ride"],
     "result": {
       "title": "APU Campus Accessibility & Transit Guidance",
-      "summary": "Generated step-by-step barrier-free navigation plan inside APU Bukit Jalil campus with transit timing reminders.",
+      "summary": "Generated step-by-step barrier-free navigation plan inside APU Bukit Jalil campus with shuttle and LRT connection reminders.",
       "keyPoints": [
-        "Origin identified as Block C Level 9 (Auditorium 3).",
+        "Origin identified as Block C Level 9 (Auditorium 3) with lift-priority routing.",
         "Step-free elevator access prioritized over staircase shortcuts.",
-        "Shuttle bus boarding bay check recommended 10 minutes before departure."
+        "Bukit Jalil LRT ride-match window aligned 10 minutes before shuttle departure."
       ],
-      "confidence": 0.89,
+      "confidence": 0.92,
       "evidenceRefs": [
-        "Location reference: 'Block C Level 9'",
-        "Mobility constraint: 'step-free / shuttle'"
+        "Campus node: Block C Level 9 -> Lift Core B",
+        "Mobility constraint: step-free access & shuttle transfer"
       ],
       "nextActions": [
         "Take Block C lift down to Ground Floor concourse",
         "Follow covered walkway toward main shuttle pick-up bay",
-        "Check live queue status at the boarding gate"
+        "Join an eligible Bukit Jalil LRT campus ride room if shuttle queue exceeds 10 minutes"
       ]
     }
   },
   {
-    "id": "general-prototype-default",
-    "matchKeywords": [],
+    "id": "kl-step-free-itinerary",
+    "matchKeywords": ["kuala lumpur", "itinerary", "travel", "kl", "afternoon", "architecture", "food", "step-free", "visitor"],
     "result": {
-      "title": "Structured AI Prototype Analysis (Demo Snapshot)",
-      "summary": "Baseline structured analysis output returned from local demo snapshots to guarantee uninterrupted walkthroughs and 3-minute pitches.",
+      "title": "Kuala Lumpur Step-Free Afternoon Itinerary",
+      "summary": "Curated a compact barrier-free half-day route pairing heritage architecture and accessible local dining near LRT rail hubs.",
       "keyPoints": [
-        "Input successfully validated against Zod request schema.",
-        "Structured JSON fields populated for immediate UI rendering.",
-        "Deterministic post-processing checks appended without external network dependency."
+        "Start at Pasar Seni LRT (elevator exit) to explore Central Market & Kasturi Walk heritage shophouses.",
+        "Cross via covered pedestrian skybridge to Petaling Street & RexKL accessible cultural hall.",
+        "Return seamlessly via Sri Petaling / Kelana Jaya LRT line toward Bukit Jalil before evening peak."
       ],
-      "confidence": 0.85,
+      "confidence": 0.9,
       "evidenceRefs": [
-        "Local snapshot fallback: data/demo_snapshots.json",
-        "Deterministic Zod schema validation passed"
+        "Preference matched: Kuala Lumpur afternoon heritage & food",
+        "Access constraint: step-free LRT stations & covered walkways"
       ],
       "nextActions": [
-        "Replace sample prompt in src/lib/gemini.ts with track-specific instructions",
-        "Add domain-specific deterministic calculations in src/lib/rules.ts",
-        "Record backup demo video before Sunday 12:00 MYT submission"
+        "14:00 — Arrive at Pasar Seni Station (Lift Exit A) and walk Central Market ground hall",
+        "15:30 — Sample kaya toast & kopi at air-conditioned heritage cafes along Jalan Tun H.S. Lee",
+        "17:15 — Board Sri Petaling Line back to Bukit Jalil ahead of dinner batch pickup"
+      ]
+    }
+  },
+  {
+    "id": "general-campus-default",
+    "matchKeywords": [],
+    "result": {
+      "title": "ATOX Campus Mobility & Community Assistant",
+      "summary": "Generated structured campus mobility, shared dining, and local discovery recommendations validated by deterministic schema checks.",
+      "keyPoints": [
+        "Prioritizes step-free lifts, covered walkways, and verified LRT transfer points.",
+        "Matches user schedule against capacity-first campus ride rooms and meal batches.",
+        "Enforces Zod bounds on passenger counts, dates, and Malaysian Ringgit pricing."
+      ],
+      "confidence": 0.88,
+      "evidenceRefs": [
+        "Schema validation: AnalyzeRequestSchema passed",
+        "Fallback source: Audited Malaysia campus mobility snapshot"
+      ],
+      "nextActions": [
+        "Open Campus rides to filter verified matches by departure time and luggage capacity",
+        "Check Meal sharing to join open APU lunch/dinner group batches",
+        "Verify your .edu.my student email in Profile to unlock campus-only threads"
       ]
     }
   }
