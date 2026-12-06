@@ -13,7 +13,7 @@ export const TRANSLATIONS: Record<LanguageCode, Record<string, string>> = {
     navMerchant: "Home",
     navMerchantSettings: "Store settings",
     navReviewer: "Safety queue",
-    heroBadge: "STUDENT COORDINATION ·grab handoff",
+    heroBadge: "STUDENT COORDINATION · GRAB HANDOFF",
     heroTitle: "Find your people.",
     heroTitleAccent: "Share the journey.",
     heroSubtitle: "Meet fellow students, agree on your trip, then book together in Grab.",

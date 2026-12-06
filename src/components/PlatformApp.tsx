@@ -437,19 +437,19 @@ export default function PlatformApp() {
       {/* Mobile Bottom Nav (375px / 390px support) */}
       <nav
         aria-label="Mobile navigation"
-        className="fixed bottom-0 left-0 right-0 z-30 flex items-center justify-around border-t border-gray-200 bg-white/95 px-2 py-2 backdrop-blur lg:hidden"
+        className="fixed bottom-0 left-0 right-0 z-30 grid grid-flow-col auto-cols-fr border-t border-gray-200 bg-white/95 px-1 py-2 backdrop-blur lg:hidden"
       >
         {activeNav.map((item) => (
           <button
             key={item.id}
             onClick={() => setSection(item.id)}
             className={classNames(
-              "flex flex-col items-center gap-0.5 rounded-xl px-2.5 py-1 text-[10px] font-medium",
+              "flex min-w-0 flex-col items-center gap-0.5 rounded-xl px-1 py-1 text-[10px] font-medium",
               section === item.id ? "text-gray-950 font-semibold" : "text-gray-500"
             )}
           >
             <span className="text-sm">{item.icon}</span>
-            <span className="max-w-[60px] truncate">{item.label}</span>
+            <span className="w-full truncate text-center">{item.label}</span>
           </button>
         ))}
       </nav>
@@ -672,7 +672,7 @@ function HomePage({
         <section className="st-hero-rise-1 relative overflow-hidden rounded-[28px] bg-[#101114] p-7 text-white sm:p-9">
           <div className="st-glow-drift absolute -right-20 -top-32 h-80 w-80 rounded-full bg-blue-500/30 blur-3xl" />
           <div className="st-glow-drift absolute bottom-[-140px] right-[22%] h-72 w-72 rounded-full bg-cyan-300/15 blur-3xl [animation-delay:-1.2s]" />
-          <div className="relative z-10 max-w-2xl">
+          <div className="relative z-10 max-w-2xl lg:pr-44">
             <div className="mb-4 flex flex-wrap items-center gap-2">
               <Badge tone="blue">{tr(platform.language, "heroBadge")}</Badge>
               <span className="text-[11px] text-white/70">APU · Bukit Jalil · MYT</span>
